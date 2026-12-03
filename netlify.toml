@@ -1,0 +1,6 @@
+# Plain static site (HTML + CSS + JS, no framework or package manager).
+# The site files live in the ar-learn-website/ subfolder, so publish that
+# folder directly. There is no build step.
+[build]
+  command = ""
+  publish = "ar-learn-website"
