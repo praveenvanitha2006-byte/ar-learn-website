@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Learn – Image to 3D / AR Explainer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>🧬 AR Learn · Image to 3D / AR Explainer</h1>
+  <p>Upload a diagram or object photo. AI explains it and builds an interactive 3D model you can rotate and view through your camera.</p>
+</header>
+
+<div class="wrap">
+
+  <section class="card full">
+    <h2>Setup</h2>
+    <div class="row">
+      <label for="sample">Try a built-in sample (no key needed):</label>
+      <select id="sample">
+        <option value="">— choose a sample —</option>
+        <option value="atom">Atom</option>
+        <option value="solar">Solar system</option>
+        <option value="cell">Plant cell</option>
+      </select>
+    </div>
+    <details>
+      <summary>Use my own image (needs an Anthropic API key)</summary>
+      <div class="row">
+        <input id="key" type="password" placeholder="Paste Anthropic API key (sk-ant-…)" autocomplete="off">
+        <select id="model">
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 (faster)</option>
+        </select>
+      </div>
+      <div class="note">The key is kept only in this browser tab (not saved to any server). Do not share a page with your key typed in.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>1 · Upload image</h2>
+    <img id="pv" alt="Preview">
+    <div id="drop">Tap or drop an image here</div>
+    <input id="file" type="file" accept="image/*" hidden>
+    <div class="row">
+      <select id="lvl">
+        <option value="brief">Brief</option>
+        <option value="simple">Simple</option>
+        <option value="detailed">Detailed</option>
+      </select>
+      <select id="lang">
+        <option>English</option>
+        <option>Tamil (தமிழ்)</option>
+        <option>Hindi</option>
+      </select>
+    </div>
+    <div class="row">
+      <button id="go" class="p" disabled>Explain in 3D</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+    <div class="note" id="status">Choose a sample or upload an image to begin.</div>
+  </section>
+
+  <section class="card">
+    <h2>2 · 3D / AR model</h2>
+    <div class="stage">
+      <video id="vid" playsinline muted></video>
+      <canvas id="cv"></canvas>
+      <div id="ph">Your 3D model will appear here</div>
+      <div class="ctl">
+        <button id="ar">AR camera</button>
+        <button id="spin" class="on">Auto-rotate</button>
+      </div>
+    </div>
+    <div class="note">Drag to rotate, scroll or pinch to zoom, tap a part to learn about it. The model is a simplified approximation built from basic shapes. The AR camera needs HTTPS or localhost.</div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Explanation</h2>
+    <div id="out" class="t">Nothing yet.</div>
+    <div id="parts"></div>
+    <div id="desc" hidden></div>
+    <div class="row"><button id="quiz" disabled>Quiz me (3 questions)</button></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Ask a doubt</h2>
+    <div id="chat"></div>
+    <div class="row nomt">
+      <input id="q" type="text" placeholder="Ask about this image…" disabled>
+      <button id="send" class="p" disabled>Send</button>
+    </div>
+    <div id="quizbox"></div>
+  </section>
+
+</div>
+
+<footer>Final year project · AR Learn</footer>
+
+<script src="js/three.min.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
